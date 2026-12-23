@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Follow an inventory reservation from its first business rule through model checking, repeatable failure tests, and release checks.">
+<meta name="theme-color" content="#f5f8ff">
+<title>A practical guide to formal verification in software delivery | TestInvariant</title>
+<style>
+:root{--ink:#102448;--muted:#4e607b;--blue:#1749be;--deep:#112e69;--line:#dbe4f2;--ice:#f3f7fe;--yellow:#ffd25f}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;color:var(--ink);background:#fff;font:1rem/1.58 Inter,"Segoe UI",system-ui,sans-serif}a{color:inherit}button,input,select,textarea{font:inherit}a,button,summary{touch-action:manipulation}button,summary{cursor:pointer}:focus-visible{outline:3px solid #a86f00;outline-offset:4px}[hidden]{display:none!important}
+.wrap{width:min(1152px, calc(100% - 48px));margin-inline:auto}.skip{position:absolute;left:12px;top:-100px;background:#fff;padding:10px;z-index:9}.skip:focus{top:10px}
+header{background:#fff;position:sticky;top:0;z-index:4;border-bottom:1px solid var(--line)}.head{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:73px}.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:1.24rem;font-weight:800;letter-spacing:-.045em;white-space:nowrap}.brand b{color:var(--blue)}.mark{width:34px;height:34px;background:var(--deep);border-radius:9px;display:inline-grid;place-items:center;position:relative;flex:none}.mark::before{content:"";width:13px;height:7px;border-left:2px solid white;border-bottom:2px solid white;transform:translateY(-2px) rotate(-45deg)}.mark::after{content:"";position:absolute;width:5px;height:5px;background:var(--yellow);border-radius:50%;right:6px;top:6px}nav{display:flex;align-items:center;gap:30px}nav a,.footlinks a{font-weight:650;text-decoration:none;font-size:.94rem}nav a:hover,.footlinks a:hover{text-decoration:underline}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 19px;background:var(--blue);color:white;border:1px solid var(--blue);border-radius:8px;font-weight:700;text-decoration:none;font-size:.94rem}.button:hover{background:#10388f}.button.outline{background:white;color:var(--deep);border-color:#c6d4e9}.button.outline:hover{background:#eaf1ff}
+.hero{background:linear-gradient(115deg,#fbfcff,#eff5ff);border-bottom:1px solid var(--line);overflow:hidden}.hero-inner{display:grid;align-items:center;grid-template-columns:1.08fr 1fr;gap:65px;min-height:540px;padding-block:76px}.eyebrow{font-size:.875rem;color:var(--blue);font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin:0 0 16px}.hero .eyebrow{display:inline-block;background:#fff1c6;color:#614600;padding:5px 11px;border-radius:5px;letter-spacing:.06em}
+h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.12;letter-spacing:-.043em}h1{font-size:clamp(3rem,5.35vw,5rem);margin-bottom:24px}h1 span{display:block;color:var(--blue)}h2{font-size:clamp(2.05rem,4vw,3.45rem);margin-bottom:13px}h3{font-size:1.22rem;margin-bottom:9px}.lead{font-size:1.12rem;max-width:53ch;color:var(--muted);margin-bottom:27px}.actions{display:flex;flex-wrap:wrap;gap:12px}
+section.content{padding-block:82px}.intro{max-width:670px;margin-bottom:32px}.intro p:last-child{color:var(--muted);margin-bottom:0}.services{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.service{padding:22px 20px;border:1px solid var(--line);border-radius:12px;min-width:0}.service:hover{border-color:#9cb8ed}.service p{color:var(--muted);margin-bottom:0}.icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:17px;background:#edf3ff;border-radius:9px;color:#1a49aa;font:700 1.15rem ui-monospace,monospace}.service:nth-child(6) .icon{background:#fff2c9;color:#694a00}.approach{background:var(--ice);border-block:1px solid var(--line)}.approach-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}.steps{list-style:none;margin:0;padding:0}.steps li{display:grid;grid-template-columns:35px 1fr;gap:14px;border-bottom:1px solid #d2ddf0;padding:14px 0}.steps li:first-child{padding-top:0}.steps li:last-child{border:0;padding-bottom:0}.step{font:700 .875rem ui-monospace,monospace;color:var(--blue);padding-top:5px}.steps p{margin:0;color:var(--muted)}
+.contact{background:var(--deep);color:#fff}.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:65px;align-items:start}.contact .eyebrow{color:var(--yellow)}.contact .lead{color:#d6e3fd}.form{display:grid;gap:13px;background:white;color:var(--ink);border-radius:13px;padding:23px}.form label{display:grid;gap:5px;font-size:.93rem;font-weight:700}.form input,.form select,.form textarea{width:100%;padding:9px 11px;border:1px solid #a9bbd7;border-radius:6px;background:white;color:var(--ink)}.form textarea{min-height:85px;resize:vertical}.form p{margin:0;font-size:.875rem;color:var(--muted)}.form output{font-size:.9rem;color:var(--blue);overflow-wrap:anywhere}.form button{justify-self:start}.form .draft{min-height:115px}
+footer{padding:24px 0;background:#fff}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px}.footlinks{display:flex;gap:22px;flex-wrap:wrap}
+@media(max-width:960px){.services{grid-template-columns:repeat(2,1fr)}.hero-inner,.contact-grid,.approach-grid{gap:34px}nav{gap:15px}}
+@media(max-width:720px){html{scroll-padding-top:110px}.wrap{width:calc(100% - 34px)}.head{gap:9px;flex-wrap:wrap;padding-block:10px;min-height:0}.head>.button{min-height:38px;padding:6px 11px}nav{order:3;width:100%;justify-content:flex-start;padding:3px 0 1px;gap:20px}.hero-inner,.approach-grid,.contact-grid{grid-template-columns:1fr}.hero-inner{padding-block:55px;gap:35px}section.content{padding-block:55px}.intro{margin-bottom:25px}.foot{flex-wrap:wrap}}
+@media(max-width:460px){.services{grid-template-columns:1fr}.form{padding:15px}.brand{font-size:1.13rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.coverage{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,34px);box-shadow:0 20px 50px #16387916}.coverage h2{font-size:clamp(1.7rem,3vw,2.5rem)}.coverage dl{margin:0}.coverage dl div{padding:13px 0;border-bottom:1px solid var(--line)}.coverage dl div:last-child{border-bottom:0;padding-bottom:0}.coverage dt{font-weight:750}.coverage dt::before{content:"";width:8px;height:8px;border-radius:50%;background:#e3a318;display:inline-block;margin-right:9px;vertical-align:2px}.coverage dd{margin:3px 0 0 17px;color:var(--muted)}.blog-card{border:1px solid var(--line);border-radius:13px;padding:clamp(22px,4vw,36px);max-width:760px;background:var(--ice)}.blog-card p:not(.eyebrow),.article-body p,.article-body li{color:var(--muted)}.article-hero{padding:clamp(44px,7vw,85px) 0;background:var(--ice);border-bottom:1px solid var(--line)}.article-hero h1{font-size:clamp(2.5rem,5.7vw,4.5rem);max-width:16ch}.reading{width:min(760px,calc(100% - 34px));margin-inline:auto}.article-body{padding:42px 0 64px}.article-body h2{font-size:clamp(1.5rem,3vw,2rem);margin-top:32px}.article-body h2:first-child{margin-top:0}.article-body pre{background:var(--deep);color:white;padding:18px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere}.takeaway{margin-top:34px;padding:22px;background:#fff7dc;border-radius:10px}.takeaway p:last-child{margin:0}
+.contents{display:block;padding:20px;background:var(--ice);border:1px solid var(--line);border-radius:10px}.contents ul{margin:0}.contents a{font-size:1rem;text-decoration:underline}.table-wrap{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;text-align:left}caption{font-weight:750;text-align:left;margin-bottom:8px}th,td{padding:10px;border:1px solid var(--line);vertical-align:top}thead th{background:var(--ice)}.article-hero h1{max-width:21ch}
+</style>
+<link rel="icon" href="../favicon.ico" sizes="any">
+</head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+<header><div class="wrap head"><a class="brand" href="../index.html"><span class="mark" aria-hidden="true"></span><span>Test<b>Invariant</b></span></a><a class="button outline" href="../index.html#blog">Back to blog</a></div></header>
+<main id="main">
+<div class="article-hero"><div class="reading"><p class="eyebrow">TestInvariant Blog</p><h1>A practical guide to formal verification in software delivery</h1><p class="lead">Follow an inventory reservation from its first business rule through model checking, repeatable failure tests, and release checks.</p></div></div>
+<article class="reading article-body">
+<nav class="contents" aria-label="On this page"><h2>On this page</h2><ul>
+<li><a href="#rule">Choose a rule the system must preserve</a></li>
+<li><a href="#model">Build a small model</a></li>
+<li><a href="#trace">Find and reproduce a broken rule</a></li>
+<li><a href="#methods">Choose checks that answer different questions</a></li>
+<li><a href="#coverage">Measure which behaviors you exercised</a></li>
+<li><a href="#delivery">Make verification part of delivery</a></li>
+</ul></nav>
+<h2 id="rule">Choose a rule the system must preserve</h2>
+<p>Imagine an online store with one unit of an item left. A customer clicks Buy, the request times out, and the app retries. While the retry is in flight, a second customer tries to buy the same item. A test that places one order successfully tells you little about what happens when those events overlap.</p>
+<p>Start by agreeing on the rules with someone who understands the business process. For a fixed amount of stock, the store should never commit more units than it has. A repeated request carrying the same order identifier should never create a second reservation. These rules are <strong>invariants</strong>, conditions that must remain true as the system changes.</p>
+<p>There is a separate question about progress. For example, a pending reservation should eventually be confirmed or released if the required services recover and processing resumes. A system could preserve the stock limit by leaving orders pending forever. Writing down the progress requirement makes that failure visible and forces the team to state what recovery depends on.</p>
+<h2 id="model">Build a small model</h2>
+<p>A model is a deliberately simplified description of how the system can change. Start with one product, one unit, and two order identifiers. Record the available stock and which orders are held, confirmed, or released. Describe the actions one at a time and decide when each action is allowed.</p>
+<div class="table-wrap"><table><caption>Example inventory model</caption><thead><tr><th scope="col">Action</th><th scope="col">Expected state change</th></tr></thead><tbody>
+<tr><th scope="row">Reserve</th><td>An order with no prior reservation can hold one available unit. Available stock decreases by one.</td></tr>
+<tr><th scope="row">Retry</th><td>A repeated request for the same order returns its existing reservation outcome without taking another unit.</td></tr>
+<tr><th scope="row">Confirm</th><td>A held unit becomes committed to the order. Available stock stays the same because the unit was already held.</td></tr>
+<tr><th scope="row">Release</th><td>A held unit becomes available again. A repeat release leaves the stock count unchanged.</td></tr>
+</tbody></table></div>
+<p>Suppose stock can only move between those three buckets during the test. Then a useful check is <code>available + held + confirmed = initial stock</code>, where all quantities are nonnegative. Restocking and returns are outside this first model. Add them explicitly if you need to reason about them.</p>
+<p>When those rules are written in a form a tool can evaluate, you have an <strong>executable specification</strong>. It gives a reviewer a concrete way to ask what a retry should return after a reservation expires. Agree on that behavior before relying on generated code or tests to implement it.</p>
+<h2 id="trace">Find and reproduce a broken rule</h2>
+<p>To analyze a design that reads stock and saves the reservation in separate steps, represent both steps in the model. If you represent them as one indivisible action, the model assumes away the window you want to investigate.</p>
+<ol>
+<li>Order A reads that one unit is available.</li>
+<li>Order B reads the same value before A saves its hold.</li>
+<li>Order A saves a hold based on its earlier read.</li>
+<li>Order B saves a second hold based on its earlier read. Two orders now hold one unit of stock.</li>
+</ol>
+<p>A sequence that violates a property is called a <strong>counterexample</strong>. A model checker can explore different event orders in the modeled scope and report a trace like this. Use the trace as a test design. Arrange both requests to read the same inventory state before either writes, then check the final reservations and the inventory record.</p>
+<p>After changing the reservation logic, recheck the model and run the test against the implementation. Add a case where a reservation is saved but its response is lost. The client should be able to retry and recover the existing result. Checking the stored reservation matters because a successful HTTP response alone does not show what was written.</p>
+<h2 id="methods">Choose checks that answer different questions</h2>
+<div class="table-wrap"><table><caption>How verification techniques fit together</caption><thead><tr><th scope="col">Technique</th><th scope="col">Question it answers</th><th scope="col">Inventory example</th></tr></thead><tbody>
+<tr><th scope="row">Model checking</th><td>Can an allowed sequence in the model break a rule?</td><td>Explore the order of reads, writes, and releases for two orders.</td></tr>
+<tr><th scope="row">Property-based testing</th><td>Does a rule hold across many generated inputs or action sequences?</td><td>Generate reservations, retries, and expirations and check stock after each step.</td></tr>
+<tr><th scope="row">Deterministic simulation</th><td>Can a particular timing or failure sequence be replayed in a controlled environment?</td><td>Drop the reply after a write, retry, and replay the same schedule to investigate a mismatch.</td></tr>
+<tr><th scope="row">Theorem proving</th><td>Can a property be established logically under stated assumptions?</td><td>Show that every permitted stock transition preserves the inventory equation for an arbitrary initial quantity.</td></tr>
+<tr><th scope="row">Integration testing</th><td>Does the real implementation behave as expected with its dependencies?</td><td>Run the two orders against the test database and confirm only one hold exists.</td></tr>
+<tr><th scope="row">Mutation testing</th><td>Would the checks detect a deliberately introduced defect?</td><td>Temporarily omit the repeat-request check in a test copy and see whether the retry test fails.</td></tr>
+</tbody></table></div>
+<p>In a simulator designed for replay, a seed can help reproduce the same pseudo-random choices. Record the seed, software version, configuration, and observed events together. Outside inputs and scheduling also need to be controlled or captured for reliable replay.</p>
+<h2 id="coverage">Measure which behaviors you exercised</h2>
+<p>A large number of passing runs can still leave important behavior unexplored. Track specific transitions and combinations, such as a retry after a lost response, expiry racing with confirmation, or database recovery between a hold and a retry. Mark each as modeled, tested against the implementation, or still open.</p>
+<p>Compare execution traces with the specification when the system exposes the needed events. For example, after a retry, the recorded transitions should show one reservation and no second stock deduction. If traces also show that expiration rarely overlaps with confirmation, change your test generator to produce that overlap more often. Run the new scenario with the same invariant checks so additional exploration improves the evidence.</p>
+<p>Record the limits of each result. A completed check over a model of two concurrent orders and one unit gives evidence within that scope. It leaves questions about production dependencies, larger workloads, and assumptions the model omits.</p>
+<h2 id="delivery">Make verification part of delivery</h2>
+<ol>
+<li><strong>During design</strong> agree on the invariant, its scope, and any assumptions about time or recovery.</li>
+<li><strong>During implementation</strong> check the model, turn broken sequences into regression tests, and run those tests on the changed code.</li>
+<li><strong>In continuous integration</strong> run quick checks on relevant changes. Schedule expensive simulation or broader searches separately and retain enough detail to replay failures.</li>
+<li><strong>After release</strong> turn relevant incident traces into new scenarios. Update the model if the incident exposes a missing action, constraint, or dependency.</li>
+</ol>
+<p>A coding assistant can help draft a model from a ticket, suggest event sequences, or turn a trace into a test scaffold. Review each proposed rule with the team and verify the test can fail when the behavior is wrong. When the same assistant drafts both the implementation and the model, inspect their assumptions carefully because both may share the same misunderstanding.</p>
+<div class="takeaway"><h3>Try it on your next feature</h3><p>Pick one rule your users depend on, model the few changes that can break it, and reproduce one risky sequence in your test environment. Record what you checked and what remains open. That gives the next engineer a concrete starting point when the feature changes.</p></div>
+<p><a href="formal-verification.html">Start with the shorter formal verification guide</a></p>
+</article></main>
+<footer><div class="reading"><a href="../index.html#blog">TestInvariant Blog</a></div></footer>
+</body></html>
